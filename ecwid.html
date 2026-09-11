@@ -127,6 +127,39 @@
     .product-details__sidebar {
     width: 50% !important;
   }
+
+  html#ecwid_html body#ecwid_body .ecsp.ecsp-SingleProduct-v2 {
+    min-width: auto !important;
+  }
+
+  .ecsp .ecwid-btn--primary,
+  .ecwid .ecwid-btn--primary {
+    grid-column-gap: 0.75rem;
+    grid-row-gap: 0.75rem;
+    border: var(--border-width--main) solid var(--_button-style---border);
+    border-radius: var(--radius--small);
+    background-color: var(--_button-style---background);
+    box-shadow: inset 0.125rem 0.125rem 0.25rem 0 var(--_button-style---inner-shadow-top),
+      inset -0.0625rem -0.0625rem 0.25rem 0 var(--_button-style---inner-shadow-bottom);
+    color: var(--_button-style---text);
+    text-align: center;
+    vertical-align: middle;
+    --_button-style---border: var(--_theme---button-primary--border);
+    --_button-style---background: var(--_theme---button-primary--background);
+    --_button-style---inner-shadow-top: var(--_theme---button-primary--inner-shadow-top);
+    --_button-style---inner-shadow-bottom: var(--_theme---button-primary--inner-shadow-bottom);
+    --_button-style---text: var(--_theme---button-primary--text);
+    --_button-style---border-hover: var(--_theme---button-primary--border-hover);
+    --_button-style---background-hover: var(--_theme---button-primary--background-hover);
+    --_button-style---inner-shadow-bottom-hover: var(--_theme---button-primary--inner-shadow-bottom-hover);
+    --_button-style---text-hover: var(--_theme---button-primary--text-hover);
+    --_button-style---inner-shadow-top-hover: var(--_theme---button-primary--inner-shadow-top-hover);
+    justify-content: center;
+    align-items: center;
+    padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+    line-height: 1;
+    transition: box-shadow 0.2s, opacity 0.2s, border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
 </style>
 
 <!-- Ecwid Store Script (load once) -->
