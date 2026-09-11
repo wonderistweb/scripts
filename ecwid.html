@@ -1,0 +1,172 @@
+<style>
+  /* ══════════════════════════════════════════════════
+   Ecwid Buy Button → Webflow Design System
+   Supports: primary (default) + secondary variant
+   ══════════════════════════════════════════════════ */
+
+  /* ── Base Button (works for both variants via cascading vars) ── */
+  html#ecwid_html body#ecwid_body .ecsp .ecwid-btn--primary {
+    /* Colors — these vars cascade from the wrapper, changing per variant */
+    background-color: var(--_button-style---background) !important;
+    color: var(--_button-style---text) !important;
+    border: var(--border-width--main) solid var(--_button-style---border) !important;
+
+    /* Shape */
+    border-radius: var(--radius--small) !important;
+    padding: 0.25rem 0.25rem 0.25rem 1.25rem !important;
+
+    /* Shadow — primary gets inset shadow, secondary will override to none */
+    box-shadow: var(--_button-style---inner-shadow-top) 2px 2px 4px 0px inset,
+      var(--_button-style---inner-shadow-bottom) -1px -1px 4px 0px inset !important;
+
+    /* Typography */
+    font-family: var(--_typography---font--primary-family) !important;
+    font-weight: var(--_typography---font--primary-semibold) !important;
+    font-size: var(--_text-style---font-size) !important;
+    line-height: 1 !important;
+    letter-spacing: var(--_text-style---letter-spacing) !important;
+    text-transform: var(--_text-style---text-transform) !important;
+
+    /* Layout */
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+
+    /* Reset Ecwid sizing */
+    width: auto !important;
+    height: auto !important;
+    min-width: initial !important;
+    max-width: initial !important;
+
+    /* Transition */
+    transition: all 0.2s ease !important;
+  }
+
+  /* ── Base Hover ── */
+  html#ecwid_html body#ecwid_body .ecsp .ecwid-btn--primary:hover {
+    background-color: var(--_button-style---background-hover) !important;
+    color: var(--_button-style---text-hover) !important;
+    border-color: var(--_button-style---border-hover) !important;
+    box-shadow: var(--_button-style---inner-shadow-top-hover) 2px 2px 4px 0px inset,
+      var(--_button-style---inner-shadow-bottom-hover) -1px -1px 4px 0px inset !important;
+  }
+
+  /* ── Base Icon ── */
+  html#ecwid_html body#ecwid_body .ecsp .ecwid-btn--primary .button_icon {
+    border-radius: var(--radius--small);
+    background-color: var(--_button-style---text);
+    color: var(--_button-style---border);
+    width: 2.625rem;
+    height: 2.625rem;
+    padding: 1rem;
+  }
+
+  /* ── Base Span ── */
+  html#ecwid_html body#ecwid_body .ecsp .ecwid-btn--primary span {
+    font-weight: var(--_typography---font--primary-semibold) !important;
+  }
+
+  /* ══════════════════════════════════════════════════
+   Secondary Variant Overrides
+   ══════════════════════════════════════════════════ */
+  html#ecwid_html body#ecwid_body [data-wf--ecwid-shop-button--variant="secondary"] .ecwid-btn--primary {
+    background-color: var(--_theme---text) !important;
+    color: var(--_theme---background) !important;
+    border-color: var(--_theme---text) !important;
+    box-shadow: none !important;
+  }
+
+  html#ecwid_html body#ecwid_body [data-wf--ecwid-shop-button--variant="secondary"] .ecwid-btn--primary:hover {
+    background-color: var(--_theme---text-secondary) !important;
+    color: var(--_theme---background) !important;
+    border-color: var(--_theme---text-secondary) !important;
+    box-shadow: none !important;
+  }
+
+  html#ecwid_html body#ecwid_body [data-wf--ecwid-shop-button--variant="secondary"] .ecwid-btn--primary .button_icon {
+    background-color: var(--_theme---background);
+    color: var(--_theme---text);
+  }
+
+  /* ══════════════════════════════════════════════════
+   Container & Wrapper Resets (both variants)
+   ══════════════════════════════════════════════════ */
+  html#ecwid_html body#ecwid_body .button_main_wrap.ecsp {
+    padding: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  html#ecwid_html body#ecwid_body .ecsp > div {
+    margin: 0 !important;
+  }
+
+  html#ecwid_html body#ecwid_body .ecsp div {
+    float: left !important;
+  }
+
+  html#ecwid_html body#ecwid_body .ecsp.ecsp-SingleProduct-v2 div[customprop="addtobag"] {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+  }
+
+  html#ecwid_html
+    body#ecwid_body
+    .ec-size.ec-size--m
+    .ec-store
+    .product-details--layout-sidebar-right
+    .product-details__gallery,
+  html#ecwid_html
+    body#ecwid_body
+    .ec-size.ec-size--m
+    .ec-store
+    .product-details--layout-sidebar-right
+    .product-details__sidebar {
+    width: 50% !important;
+  }
+</style>
+
+<!-- Ecwid Store Script (load once) -->
+<script
+  data-cfasync="false"
+  type="text/javascript"
+  src="https://app.ecwid.com/script.js?131073255&data_platform=singleproduct_v2"
+  charset="utf-8"
+></script>
+
+<script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // Find all Ecwid widget placeholders
+    var widgets = document.querySelectorAll("[data-ecwid-widget]");
+
+    widgets.forEach(function (el) {
+      var productId = el.getAttribute("data-single-product-id");
+      if (!productId) return;
+
+      // Add the classes Ecwid expects
+      el.className += " ecsp ecsp-SingleProduct-v2 ecsp-Product ec-Product-" + productId;
+      el.setAttribute("itemtype", "http://schema.org/Product");
+
+      // Add the inner markup Ecwid needs
+      el.innerHTML = '<div customprop="addtobag"></div>';
+
+      // Initialize this widget
+      xProduct();
+
+      // Inject arrow icon into Ecwid buttons after they render
+      const observer = new MutationObserver(() => {
+        document.querySelectorAll(".ecwid-btn--primary").forEach((btn) => {
+          if (btn.querySelector(".button_icon")) return; // already injected
+          btn.insertAdjacentHTML(
+            "beforeend",
+            '<div class="button_icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 9 9" fill="none" class="u-svg"><path d="M1.5094 8.52814L7.54104 2.4965L7.54104 7.99072L9.00879 7.99072L9.00879 -0.00927249H1.0088L1.0088 1.45848L6.50302 1.45848L0.471384 7.49012L1.5094 8.52814Z" fill="currentColor"></path></svg></div>'
+          );
+        });
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    });
+  });
+</script>
