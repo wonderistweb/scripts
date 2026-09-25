@@ -30,6 +30,18 @@ calc(
 
 ---
 
+## Breakout Edge Space
+
+Calculates the space between the edge of the viewport and the edge of the max-width container — useful for breakout layouts (elements that need to span past the container to the screen edge, or to that midpoint).
+
+```css
+max(var(--site--margin), calc((100vw - var(--site--viewport-max) * 1rem) / 2))
+```
+
+**How it works:** `(100vw - viewport-max) / 2` is the gap on one side once the viewport is wider than the container. Below that width the value goes negative, so it's wrapped in `max()` with `--site--margin` to fall back to the standard page margin instead.
+
+---
+
 ## Color State Calc
 
 Blends between two theme colors based on an on/off trigger variable — useful for hover or active states without extra classes.
