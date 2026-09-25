@@ -17,6 +17,17 @@ calc(
 
 **How it works:** The `--_responsive---*` variables resolve to `1` on their active breakpoint and `0` on all others, so `max(large, medium)` is `1` on large/medium and `0` on small/xsmall — effectively giving you a responsive multiplier without media queries.
 
+### Affecting a Single Breakpoint
+
+Same pattern, but isolating just one breakpoint (`large`) with its own value while everything else (`medium`/`small`/`xsmall`) shares another.
+
+```css
+calc(
+  var(--_spacing---section-space--page-top) * var(--_responsive---large) +
+  var(--_spacing---section-space--main) * max(var(--_responsive---medium), var(--_responsive---small), var(--_responsive---xsmall))
+)
+```
+
 ---
 
 ## Color State Calc
