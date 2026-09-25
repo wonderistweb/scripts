@@ -23,8 +23,8 @@ Same pattern, but isolating just one breakpoint (`large`) with its own value whi
 
 ```css
 calc(
-  var(--_spacing---section-space--page-top) * var(--_responsive---large) +
-  var(--_spacing---section-space--main) * max(var(--_responsive---medium), var(--_responsive---small), var(--_responsive---xsmall))
+  var(--_spacing---space--7) * var(--_responsive---large) +
+  var(--_spacing---space--4) * max(var(--_responsive---medium), var(--_responsive---small), var(--_responsive---xsmall))
 )
 ```
 
