@@ -69,6 +69,28 @@ flex-direction: var(--column-large, row);
 
 ---
 
+## Last Child (Collection List & Non-Collection List)
+
+Targets the last item's inner element whether the items live in a Webflow collection list or are plain sibling elements — one selector that handles both. Useful for things like removing the bottom border on the last item in a list.
+
+```css
+.item_wrap:is(.w-dyn-item:last-child > *, :not(.w-dyn-item) > :last-child) > .item_inner {
+  border: unset;
+}
+```
+
+**How it works:** In a collection list, each `.item_wrap` is nested inside its own `.w-dyn-item`, so it's always the only child of that wrapper and a plain `.item_wrap:last-child` would match every item. The first selector instead checks `:last-child` on the `.w-dyn-item` itself and matches the wrap inside it. The second selector covers non-collection use: `.item_wrap` as the last child of any parent that isn't a `.w-dyn-item`. Swap `.item_wrap` for the repeated item wrapper and `.item_inner` for whatever inside it you want to style.
+
+**Caveats:**
+
+- `.item_wrap` must be a **direct child** of `.w-dyn-item`. If something sits between them (e.g. a link block), the second selector matches every item, not just the last.
+- Outside a collection list, the wrap must be the very last child of its parent. A trailing sibling (a button, a paragraph) means nothing matches.
+- The `>` before `.item_inner` keeps the rule from leaking into nested collection lists. Use a descendant selector only if `.item_inner` isn't a direct child of the wrap.
+- Items hidden with `display: none` (e.g. filtering scripts) still count as last child, so the last *visible* item can keep its border. Webflow's conditional visibility removes the element, so it isn't affected.
+- **Simpler alternative:** if the wrap doesn't need to be its own element, put the class on the Collection Item itself. Then `.item_wrap:last-child > .item_inner` works for both cases with no `:is()`.
+
+---
+
 ## Utility Classes
 
 ### Component Element
